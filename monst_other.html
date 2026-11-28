@@ -252,6 +252,7 @@ function answerName(x){return variantGroups.get(x.id)?.name||registeredName(x)}
 const releaseYears={};
 function title(x){const year=releaseYears[x.id];return answerName(x)+(year?`（${year}年）`:x.variant?`（実装年未登録）`:``)}
 const officialNameAliases = {
+  "その他期間限定:ADWs": ["ドリームタッグ ADW's","ドリームタッグ ADW’s","ドリームタッグ ADWS"],
   "その他期間限定:フラパイザナミ": ["黄泉津音神 イザナミ"],
   "その他期間限定:フラパバアル": ["ライブペイントの総帥 バアル"],
   "その他期間限定:フラパギガマンティス": ["販売大帝 ギガ・マンティス"],
