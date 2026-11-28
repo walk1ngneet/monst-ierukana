@@ -10,7 +10,7 @@
 #backToTop{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:100;width:48px;height:48px;padding:0;display:grid;place-items:center;border:1px solid #566d91;border-radius:12px;background:#202e45;color:#f5f7ff;box-shadow:0 4px 16px #0006;touch-action:manipulation}#backToTop:hover{background:#344866;border-color:var(--accent)}#backToTop:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#backToTop svg{width:23px;height:23px;pointer-events:none}main{padding-bottom:max(80px,calc(70px + env(safe-area-inset-bottom,0px)))}
 
 .page-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.page-nav a,.page-nav strong{padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700}.page-nav strong{color:var(--accent);background:#173a36;border-color:#3a8771}.page-nav a{background:#202b40;color:var(--text)}.notice{border:1px solid #77613b;background:#2c281f;color:#f6dda8;border-radius:12px;padding:12px;margin:0 0 14px;font-size:12px}.notice p{color:inherit}
-</style><style>.page-nav{display:flex;gap:10px;margin:0 0 20px;align-items:stretch}.page-nav a,.page-nav strong{flex:1;text-align:center;padding:14px 10px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid #3d516e}.page-nav a{background:#67e8ba;color:#09251f}.page-nav strong{background:#19263a;color:#b8c5da}.page-nav a:hover{background:#a0f6d7}@media(max-width:520px){.page-nav a,.page-nav strong{font-size:12px}}</style></head><body><main><nav class="page-nav" aria-label="クイズ切り替え"><a href="./index.html">← ガチャ限 言えるかな？</a><strong aria-current="page">その他キャラクター</strong></nav><header><div><h1>その他キャラ、言えるかな？</h1><p class="rules"><b>ルール：</b>キャラクター名の省略・略称・愛称は不可。登録された名前を最後まで入力してください（進化形態の二つ名は不要）。記号・全角半角・ひらがな／カタカナの違いは許容。同じ名前のキャラは1回の回答で出題範囲内の全バージョンが正解になります。表示される実装年は入力不要です。進化前★5以上のその他キャラが対象。進化形態は原則まとめます。</p></div></header>
+</style><style>.page-nav{display:flex;gap:10px;margin:0 0 20px;align-items:stretch}.page-nav a,.page-nav strong{flex:1;text-align:center;padding:14px 10px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid #3d516e}.page-nav a{background:#67e8ba;color:#09251f}.page-nav strong{background:#19263a;color:#b8c5da}.page-nav a:hover{background:#a0f6d7}@media(max-width:520px){.page-nav a,.page-nav strong{font-size:12px}}</style></head><body><main><nav class="page-nav" aria-label="クイズ切り替え"><a href="./index.html">← ガチャ限 言えるかな？</a><strong aria-current="page">その他キャラクター</strong></nav><header><div><h1>その他キャラ、言えるかな？</h1><p class="rules"><b>ルール：</b>進化前の正式名またはクイズに登録された名前を入力してください。登録済みの別表記も正解になります。記号・全角半角・ひらがな／カタカナの違いは許容。同じ名前のキャラは1回の回答で出題範囲内の全バージョンが正解になります。表示される実装年は入力不要です。進化前★5以上のその他キャラが対象。進化形態は原則まとめます。</p></div></header>
 <section class="panel"><div class="toprow"><b>記録</b><div class="settings"><label>出題範囲 <select id="scope"><option value="all">全キャラ</option><option value="恒常イベント">恒常イベント</option><option value="コラボ">コラボ</option><option value="絶級">絶級</option><option value="オリジナル超究極">オリジナル超究極</option><option value="定期コンテンツ">定期コンテンツ</option><option value="神獣の聖域">神獣の聖域</option><option value="未開の大地">未開の大地</option><option value="その他期間限定">その他期間限定</option></select></label></div></div><div class="scoregrid" style="margin-top:12px"><div class="stat"><small>正解数</small><strong id="score">0 <span>/ 0</span></strong></div><div class="stat"><small>達成率</small><strong id="percent">0%</strong></div><div class="stat"><small>経過時間</small><strong id="clock">00:00</strong></div></div><div class="bar"><i id="progress"></i></div><div class="toprow"><span class="muted" id="remaining"></span><button id="pause">一時停止</button></div></section>
 <section class="panel inputpanel"><div class="toprow"><b>キャラクター名を入力</b><span class="muted">Enterで回答・時間無制限</span></div><form id="guessForm"><input id="guess" type="text" placeholder="キャラ名を入力" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="キャラクター名"><button class="primary" type="submit" id="submit">回答</button></form><div id="status" role="status" aria-live="polite">名前を回答するとタイマー開始。</div><div id="choices"></div><div class="actions"><button id="copy">結果をコピー</button><button id="reveal">答え合わせ</button><button class="danger" id="reset">リセット</button></div></section>
 <section class="panel"><div class="toprow"><b>最近の正解</b><span class="muted" id="saveinfo">端末内に自動保存</span></div><p class="muted">キャラをタップすると一覧の該当位置へ移動します。</p><div id="recent" class="history"></div></section>
@@ -927,6 +927,88 @@ const officialNameAliases = {
   "コラボ:仙水ミノル": [
     "仙水忍",
     "仙水カズヤ"
+  ],
+  "恒常イベント:ミニストル": [
+    "ミニストル・シニャル"
+  ],
+  "コラボ:黒川あかね": [
+    "お料理教室 黒川あかね",
+    "夕暮れのお忍びデート 黒川あかね"
+  ],
+  "コラボ:有馬かな": [
+    "甘い幸せ 有馬かな",
+    "夏涼み 有馬かな"
+  ],
+  "コラボ:MEMちょ": [
+    "バレンタイン配信者 MEMちょ",
+    "トロピカル MEMちょ"
+  ],
+  "コラボ:ルビー": [
+    "新人リポーター ルビー",
+    "ビーチアイドル ルビー"
+  ],
+  "コラボ:夏マミ": [
+    "夏色の魔法少女 巴マミ"
+  ],
+  "コラボ:百江なぎさ": [
+    "遊楽の魔法少女 百江なぎさ"
+  ],
+  "コラボ:夏さやか": [
+    "水遊の魔法少女 美樹さやか"
+  ],
+  "コラボ:鉄仮面": [
+    "鉄仮面＆ザムス・ガル"
+  ],
+  "コラボ:ガトー": [
+    "アナベル・ガトー＆ガンダム試作2号機"
+  ],
+  "コラボ:ミリアルド": [
+    "ゼクス・マーキス＆トールギス"
+  ],
+  "コラボ:フレンダ": [
+    "フレンダ=セイヴェルン"
+  ],
+  "コラボ:プロシュート": [
+    "プロシュート＆ペッシ"
+  ],
+  "コラボ:ビスマルク": [
+    "ビスマルク・ヴァルトシュタイン"
+  ],
+  "コラボ:ジノ": [
+    "ジノ・ヴァインベルグ"
+  ],
+  "コラボ:アーニャ": [
+    "アーニャ・アールストレイム"
+  ],
+  "コラボ:ノワール": [
+    "奥村春"
+  ],
+  "コラボ:ヴァイオレット": [
+    "芳澤かすみ"
+  ],
+  "コラボ:鬼柳": [
+    "鬼柳＆地縛神 Ccapac Apu"
+  ],
+  "コラボ:斎王": [
+    "斎王＆アルカナフォースⅠ－THE MAGICIAN"
+  ],
+  "コラボ:ヘルカイザー亮": [
+    "亮＆サイバー・ドラゴン"
+  ],
+  "その他期間限定:木ヘカトンケイル": [
+    "異界の巨神 ヘカトンケイル"
+  ],
+  "その他期間限定:闇エウリュアレ": [
+    "異界を彷徨う者 エウリュアレ"
+  ],
+  "定期コンテンツ:ドーヴァーオーズ": [
+    "星墓の白き軍勢 ドーヴァーオーズ"
+  ],
+  "その他期間限定:⻄木野真姫": [
+    "西木野真姫"
+  ],
+  "その他期間限定:セレスト": [
+    "エレボール・セレスト"
   ]
 };
 function matchesName(x,q){
