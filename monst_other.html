@@ -1267,7 +1267,7 @@ const dexNo=x=>Number(baseIcons[x.id])||Infinity;
 function displayGroups(activeCharacters){
   return cats.map(group=>{
     const characters=activeCharacters.filter(x=>x.g===group);
-    if(['コラボ','絶級','オリジナル超究極'].includes(group))characters.sort((a,b)=>dexNo(a)-dexNo(b));
+    if(['コラボ','絶級','オリジナル超究極','その他期間限定'].includes(group))characters.sort((a,b)=>dexNo(a)-dexNo(b));
     return [group,characters];
   });
 }
